@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nqs"
+version = "0.2.0"
+description = "RBM neural quantum states: VMC + stochastic reconfiguration on NumPy / CuPy / MLX"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+cuda = ["cupy-cuda12x>=13"]
+mlx = ["mlx>=0.25"]
+test = ["pytest>=7"]
+
+[project.scripts]
+nqs = "nqs.cli:main"
+
+[tool.setuptools]
+packages = ["nqs"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: end-to-end optimisation runs"]
