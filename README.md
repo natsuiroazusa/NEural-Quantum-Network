@@ -85,10 +85,29 @@ log-derivatives vs finite differences (real and complex); local energies vs
 vs ED; NumPy vs MLX; the three SR solvers vs each other; and short
 optimisations vs ED.
 
-## Benchmarks
+## Results and limitations
 
-See [`benchmarks/results_numpy.md`](benchmarks/results_numpy.md)
-(`python benchmarks/benchmark.py` to regenerate on your hardware).
+Full table: [`benchmarks/results_numpy.md`](benchmarks/results_numpy.md) (`python benchmarks/benchmark.py` to regenerate). All runs use 400 SR steps and 1000 samples per step; one seed each.
+
+| Case | Exact E/N | Relative error |
+|---|---|---|
+| TFIM chain, 20 sites, critical | −1.27455 | 0.004% |
+| TFIM square 4×4, critical | −3.25377 | 0.0004% |
+| TFIM square 5×5, h = 3.04 (critical) | −3.24033 | 0.0001% |
+| TFIM cubic 3×3×2 | −5.15018 | < 0.0001% |
+| Heisenberg chain, 16 sites | −1.78557 | 0.002% |
+| Heisenberg square 4×4 | −2.80712 | 0.13% |
+| J1–J2 square 4×4, J2 = 0.5, real RBM | −2.11448 | 1.4% |
+| J1–J2 square 4×4, J2 = 0.5, complex RBM | −2.11448 | 1.9% |
+
+The 5×5 row is outside the built-in exact diagonalization (about 22 sites). Its reference comes from a separate matrix-free Lanczos run over all 2²⁵ states; the VMC run is
+`python -m nqs.cli --model tfim --lattice square --L 5 --h 3.04 --symmetric` (−3.240325 ± 0.000013).
+
+What the numbers say:
+
+* **Unfrustrated models are essentially solved at these sizes.** For the TFIM in 1D, 2D and 3D the error stays below 0.005%, and it does not grow from 4×4 to 5×5.
+* **Frustration is the real limit.** In the J1–J2 model at J2 = 0.5 the Marshall sign rule no longer gives the ground state's signs, and the error rises to about 1.4%. A complex RBM, which can learn the signs, did not do better within this step budget. This is the known sign-structure problem for neural quantum states.
+* **Diagonal SR is not a safe shortcut.** An earlier version approximated the SR matrix by its diagonal to save memory. In the ordered phase some parameter variances went to zero and every chain collapsed onto one configuration. The full SR solvers here (dense, minSR, matrix-free CG) avoid this.
 
 ## Possible next steps
 
