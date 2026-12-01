@@ -1,0 +1,7 @@
+numpy>=1.24
+scipy>=1.10          # exact diagonalisation (eigsh)
+# Pick ONE accelerator (optional):
+# cupy-cuda12x>=13   # NVIDIA GPU, CUDA 12.x  (e.g. DGX Spark / any CUDA box)
+# mlx>=0.25          # Apple Silicon (Metal); `mlx[cpu]` on Linux for testing
+# Tests:
+# pytest>=7
