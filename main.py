@@ -5,7 +5,7 @@ import mlx.core as mx
 from typing import Tuple
 from rbm import RBM
 from sampler import GibbsSampler
-from side_branch import _cg, jw_exact_energy
+from exact import _cg, jw_exact_energy
 
 class VMC:
     """
